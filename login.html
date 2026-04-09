@@ -17,26 +17,32 @@
         <div class="wrapper sign-in">
             <form id="loginForm" action="#" class="site-form">
                 <h1 class="title">Sign in</h1>
-                <span id="errorMessage" style="margin-bottom: 15px; height: 19px; color: red">Bu fake error xabar</span>
+                <span id="errorMessage" style="display:block; margin-bottom: 15px; min-height: 19px; color: red;"></span>
+
                 <label>
                     <span class="zmdi zmdi-account"></span>
-                    <input type="text" id="usernameInput" placeholder="Your name">
-                </label> 
+                    <input type="text" id="usernameInput" placeholder="Your name" required>
+                </label>
+
                 <label>
                     <span class="zmdi zmdi-lock"></span>
-                    <input type="password" id="passwordInput" placeholder="Password">
+                    <input type="password" id="passwordInput" placeholder="Password" required>
                     <button class="zmdi zmdi-eye" id="showButton" type="button"></button>
                 </label>
-                    <input type="submit" value="Log in" id="submitButton">
+
+                <input type="submit" value="Log in" id="submitButton">
             </form>
+
             <div style="margin-top: 20px">
-                <a style="margin-right: 25px;" href="/" class="sign-link">home</a>
-                <a href="/register" class="sign-link">Create an account</a>
+                <a style="margin-right: 25px;" href="index.html" class="sign-link">home</a>
+                <a href="./register.html" class="sign-link">Create an account</a>
             </div>
+
             <img src="img/signin-image.jpg" alt="signin-image" class="signin-image">
         </div>
     </div>
-<!-- <script src="/js/request.js"></script> -->
-<script src="./js/login.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./js/login.js"></script>
 </body>
 </html>

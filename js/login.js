@@ -1,46 +1,47 @@
-let data = window.localStorage.getItem('response')
-if (data) data = JSON.parse(data)
-else data = []
-if (data.token) window.location = '/'
+const loginForm = document.querySelector("#loginForm");
+const usernameInput = document.querySelector("#usernameInput");
+const passwordInput = document.querySelector("#passwordInput");
+const errorMessage = document.querySelector("#errorMessage");
+const showButton = document.querySelector("#showButton");
 
-
-window.API = 'https://super-imtihon.herokuapp.com'
-let API = window.API
-
-const usernameInput  = document.querySelector('#usernameInput'),
-    passwordInput    = document.querySelector('#passwordInput'),
-    registrationForm = document.querySelector('.site-form'),
-    showButton       = document.querySelector('#showButton'),
-    title            = document.querySelector('.title')
-
-
-registrationForm.onsubmit = async (event) => {
-    event.preventDefault()
-    let formData = new FormData()
-    formData.append('username', usernameInput.value)
-    formData.append('password', passwordInput.value)
-    let response = await fetch(API + '/login', {
-        method: 'POST',
-        body: formData
-    })
-    response = await response.json()
-    if (response.token) {
-        title.textContent = response.message
-        window.localStorage.setItem('response', JSON.stringify(response))
-        setTimeout(() => {
-            window.location = 'admin'
-        }, 500)
-    }
-}
-
-showButton.onclick = () => {  
-    if (showButton.classList.contains('zmdi-eye')) {
-        showButton.classList.remove('zmdi-eye')
-        showButton.classList.add('zmdi-eye-off')
-        passwordInput.type = 'text'
+showButton.addEventListener("click", () => {
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
     } else {
-        showButton.classList.remove('zmdi-eye-off')
-        showButton.classList.add('zmdi-eye')
-        passwordInput.type = 'password'
+        passwordInput.type = "password";
+    }
+});
+
+async function loginSubmit(e) {
+    e.preventDefault();
+
+    errorMessage.textContent = "";
+
+    const user = {
+        name: usernameInput.value.trim(),
+        password: passwordInput.value.trim()
+    };
+
+    try {
+        const res = await axios.post(
+            "https://n105.softwareengineer.uz/api/v1/auth/login",
+            user
+        );
+
+        if (res.status === 200 || res.status === 201) {
+            localStorage.setItem("accessToken", res.data.accessToken);
+            window.location.href = "index.html";
+        }
+    } catch (error) {
+        console.error("Login xatolik:", error);
+
+        if (error.response) {
+            errorMessage.textContent =
+                error.response.data?.message || "Login yoki parol xato";
+        } else {
+            errorMessage.textContent = "Serverga ulanib bo'lmadi!";
+        }
     }
 }
+
+loginForm.addEventListener("submit", loginSubmit);
